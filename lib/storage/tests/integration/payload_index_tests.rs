@@ -2,6 +2,7 @@ use std::convert::Infallible;
 use std::future::{Ready, ready};
 use std::task::{Context, Poll};
 
+use api::grpc::internal_api_key::InternalApiKey;
 use collection::operations::CollectionUpdateOperations;
 use collection::operations::point_ops::PointOperations;
 use collection::operations::types::CollectionError;
@@ -299,7 +300,7 @@ fn missing_index_target(
             .await
             .unwrap();
     });
-    let channel_service = ChannelService::new(6333, false, Default::default());
+    let channel_service = ChannelService::new(6333, false, InternalApiKey::none());
     channel_service
         .id_to_address
         .write()
